@@ -1,0 +1,10 @@
+{
+  "case": "flydsl",
+  "started": 1793491225.2866259,
+  "phase": "complete",
+  "updated": 1793492860.492428,
+  "server_pid": 614039,
+  "completed_questions": 1300,
+  "total_questions": 1319,
+  "gsm8k_accuracy": 0.9636087945413192
+}

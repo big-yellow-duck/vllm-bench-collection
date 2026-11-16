@@ -1,0 +1,10 @@
+{
+  "pass_number": 2,
+  "phase": "complete",
+  "started": 1793509005.8576312,
+  "finished": 1793510132.8318202,
+  "executable_events": 767,
+  "stalls_50ms": 66,
+  "executable_seconds": 86.74656455079094,
+  "maximum_executable_seconds": 2.001716285943985
+}

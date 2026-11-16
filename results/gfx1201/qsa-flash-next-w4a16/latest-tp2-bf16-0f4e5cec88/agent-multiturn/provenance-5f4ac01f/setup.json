@@ -1,0 +1,104 @@
+{
+  "command": [
+    "/home/ellm/jeff/rocm_workspaces/10/gfx1201/.venv/bin/python",
+    "-m",
+    "vllm.entrypoints.openai.api_server",
+    "--model",
+    "/home/ellm/jeff/rocm_workspaces/10/gfx1201/reports/rdna4-octave-qsa-serving-20261111/model",
+    "--served-model-name",
+    "qsa-flash-next",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8042",
+    "--tensor-parallel-size",
+    "2",
+    "--dtype",
+    "bfloat16",
+    "--max-model-len",
+    "65536",
+    "--max-num-batched-tokens",
+    "8192",
+    "--max-num-seqs",
+    "8",
+    "--kv-cache-memory-bytes",
+    "3221225472",
+    "--engram-config",
+    "{\"cpu_offload\":true}",
+    "--limit-mm-per-prompt",
+    "{\"image\":1,\"video\":0}",
+    "--mm-processor-kwargs",
+    "{\"size\":{\"shortest_edge\":65536,\"longest_edge\":1048576}}",
+    "--generation-config",
+    "vllm",
+    "--worker-extension-cls",
+    "worker_probe.QSAAgentInspector",
+    "--kv-cache-dtype",
+    "bfloat16"
+  ],
+  "source_commit": "e36f0ca0d353ffa6c4c4ae0e039d91472e032474",
+  "model_path": "/home/ellm/jeff/rocm_workspaces/10/gfx1201/reports/rdna4-octave-qsa-serving-20261111/model",
+  "kv_bytes_per_gpu": 3221225472,
+  "workload": {
+    "metadata": {
+      "labels": {
+        "workload": "simple-agent-multiturn-prefix-cache"
+      }
+    },
+    "spec": {
+      "backend": {
+        "kind": "openai_http",
+        "target": "http://localhost:8000",
+        "request_format": "/v1/chat/completions",
+        "stream": true
+      },
+      "profile": {
+        "kind": "concurrent",
+        "streams": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "rampup_duration": 0,
+        "warmup": {
+          "mode": "requests",
+          "value": 1
+        }
+      },
+      "constraints": [
+        {
+          "kind": "max_requests",
+          "count": [
+            8,
+            16,
+            32,
+            64
+          ]
+        }
+      ],
+      "data": [
+        {
+          "kind": "synthetic_text",
+          "turns": 8,
+          "prompt_tokens": 2048,
+          "output_tokens": 512
+        }
+      ],
+      "seed": {
+        "kind": "static",
+        "value": 20260715
+      },
+      "outputs": [
+        {
+          "kind": "json",
+          "path": "agent-multiturn-benchmarks.json"
+        }
+      ],
+      "metrics": {
+        "kind": "generative",
+        "sample_size": 0
+      }
+    }
+  }
+}

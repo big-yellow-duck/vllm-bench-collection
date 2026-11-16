@@ -1,0 +1,65 @@
+{
+  "command": [
+    "/home/ellm/jeff/rocm_workspaces/10/gfx1201/.venv/bin/python",
+    "-m",
+    "vllm.entrypoints.openai.api_server",
+    "--model",
+    "Qwen/Qwen3.8-27B-FP8",
+    "--revision",
+    "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+    "--served-model-name",
+    "Qwen/Qwen3.8-27B-FP8",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8040",
+    "--tensor-parallel-size",
+    "2",
+    "--max-model-len",
+    "65536",
+    "--max-num-batched-tokens",
+    "8192",
+    "--kv-cache-memory-bytes",
+    "8393906176",
+    "--enable-prompt-tokens-details",
+    "--worker-extension-cls",
+    "worker_probe.OctaveComparisonInspector",
+    "--dtype",
+    "bfloat16",
+    "--kernel-config",
+    "{\"enable_rocm_segmented_attn_autotune\": true}",
+    "--attention-backend",
+    "ROCM_SEGMENTED_ATTN",
+    "--kv-cache-dtype",
+    "fp8"
+  ],
+  "source_commit": "659ac4e339e2fcb192ee39e147ffcb3f48cfe052",
+  "model_revision": "c3a462cc3d38cf351f3b26cbd763469eeb74ef81",
+  "hardware_before": {
+    "128": {
+      "vram": 107773952,
+      "gpu_busy_percent": "0",
+      "pp_dpm_sclk": "0: 500Mhz\n1: 0Mhz *\n2: 2350Mhz",
+      "pp_dpm_mclk": "0: 96Mhz *\n1: 456Mhz \n2: 772Mhz \n3: 875Mhz \n4: 1124Mhz \n5: 1258Mhz",
+      "temp3_input": 48000,
+      "temp1_input": 47000,
+      "temp2_input": 48000
+    },
+    "129": {
+      "vram": 59895808,
+      "gpu_busy_percent": "0",
+      "pp_dpm_sclk": "0: 500Mhz\n1: 1Mhz *\n2: 2350Mhz",
+      "pp_dpm_mclk": "0: 96Mhz *\n1: 456Mhz \n2: 772Mhz \n3: 875Mhz \n4: 1124Mhz \n5: 1258Mhz",
+      "temp3_input": 47000,
+      "temp1_input": 48000,
+      "temp2_input": 49000
+    }
+  },
+  "environment": {
+    "HIP_VISIBLE_DEVICES": "0,1",
+    "NCCL_PROTO": "Simple",
+    "OMP_NUM_THREADS": "1",
+    "PYTHONPATH": "/home/ellm/jeff/rocm_workspaces/10/gfx1201/vllm-rdna4-octave-kv:/home/ellm/jeff/rocm_workspaces/10/gfx1201/reports/rdna4-fp8-segmented-vs-octave-20261110:/home/ellm/jeff/rocm_workspaces/10/gfx1201/vllm-rdna4-octave-kv:/home/ellm/jeff/rocm_workspaces/10/gfx1201/.pixi/envs/default/lib/python3.12/site-packages/_rocm_sdk_devel/share/amd_smi",
+    "VLLM_SERVER_DEV_MODE": "1"
+  }
+}

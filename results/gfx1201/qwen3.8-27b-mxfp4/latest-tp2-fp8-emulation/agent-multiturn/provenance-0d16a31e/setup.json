@@ -1,0 +1,109 @@
+{
+  "case": "emulation",
+  "model": {
+    "phase": "complete",
+    "repo": "amd/Qwen3.8-27B-Quark-AWQ-MXFP4",
+    "revision": "5233554c5fa56afda40150556b95573c2d7d29c0",
+    "path": "/home/ellm/.cache/huggingface/hub/models--amd--Qwen3.8-27B-Quark-AWQ-MXFP4/snapshots/5233554c5fa56afda40150556b95573c2d7d29c0",
+    "completed": 1793468293.623125
+  },
+  "server_command": [
+    "/home/ellm/jeff/rocm_workspaces/10/gfx1201/.cache/mxfp4-serving/.venv/bin/python",
+    "-m",
+    "vllm.entrypoints.cli.main",
+    "serve",
+    "/home/ellm/.cache/huggingface/hub/models--amd--Qwen3.8-27B-Quark-AWQ-MXFP4/snapshots/5233554c5fa56afda40150556b95573c2d7d29c0",
+    "--served-model-name",
+    "amd/Qwen3.8-27B-Quark-AWQ-MXFP4",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "8000",
+    "--tensor-parallel-size",
+    "2",
+    "--dtype",
+    "bfloat16",
+    "--language-model-only",
+    "--max-model-len",
+    "32768",
+    "--max-num-seqs",
+    "16",
+    "--max-num-batched-tokens",
+    "2048",
+    "--gpu-memory-utilization",
+    "0.98",
+    "--enable-prefix-caching",
+    "--disable-custom-all-reduce",
+    "--quantization-config",
+    "{\"linear\": {\"activation\": \"fp8_per_token\"}}",
+    "--kernel-config",
+    "{\"linear_backend_per_quant\": {\"mxfp4\": \"emulation\"}}",
+    "--compilation-config",
+    "{\"cudagraph_capture_sizes\": [1, 2, 4, 8, 16]}",
+    "--default-chat-template-kwargs",
+    "{\"enable_thinking\": false}",
+    "--generation-config",
+    "vllm",
+    "--override-generation-config",
+    "{\"temperature\": 0}",
+    "--seed",
+    "42",
+    "--disable-uvicorn-access-log"
+  ],
+  "vllm_head": "02e1927f47e39a24d3011e655d0756e4a0676f1b",
+  "source_diff_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "validation_driver_sha256": "8d0fd3f0a291450fb606ba51db9c0ba8a891b2927f25c2609976bdadccec8400",
+  "activation_override": "fp8_per_token (checkpoint originally declares dynamic MXFP4)",
+  "baseline": "Matched FP8 emulation reference with built-in BF16 weight dequantization at load time; FP8 activation-override support added by this branch",
+  "server_environment": {
+    "FLYDSL_GPU_ARCH": "gfx1201",
+    "TOKENIZERS_PARALLELISM": "false",
+    "VLLM_MXFP4_EMULATION_DEQUANT_AT_LOAD": "1",
+    "FLYDSL_AUTOTUNE": "0",
+    "FLYDSL_AUTOTUNE_CACHE_DIR": "/home/ellm/jeff/rocm_workspaces/10/gfx1201/mxfp4-flydsl/artifacts/adaptive-calibration-20261101/serving-native-cache"
+  },
+  "native_configuration_cache_sha256": {
+    "rdna4_mxfp4_choice_d0.json": "86a36008cd98136544328f8d6e6e272d4acd61189d1ff09457c079efd753bfd3",
+    "rdna4_mxfp4_choice_d1.json": "84af34aa7acbb3aa09e90784cdaa5060cc0abf47713c6b5f7f6344fb66e943dd"
+  },
+  "devices": [
+    "gfx1201 R9700",
+    "gfx1201 R9700"
+  ],
+  "flydsl_kernel_install": "Exact-source editable kernel overlay with the installed FlyDSL compiler",
+  "package_versions": {
+    "torch": "2.13.0+rocm10.0.0",
+    "flydsl": "0.3.4.1",
+    "vllm": "0.1.dev22580+g19c5e8318.rocm100"
+  },
+  "python_version": "3.12.14 (main, Sep  2 2026, 23:27:36) [GCC 15.3.0]",
+  "benchmark_environment": {
+    "GUIDELLM__MP_MAX_PENDING_BUFFER_PERCENT": "2.0",
+    "GUIDELLM__MAX_WORKER_PROCESSES": "1"
+  },
+  "flydsl_kernel_sources": {
+    "register.py": "93a49ab4e126f8f6fd4f1f8c829a0fbe43d2df1cb09a78918f05a990c4bb6795",
+    "hybrid.py": "0fc6060ea2c51062725bc07da92a8915ec4986f19138e97755f6d87f0bf9860e",
+    "layouts.py": "cefacfda338fcf3774a363e2b1b97254fbf16b56d4871e898c77dc54b9f101cb",
+    "folding.py": "afa114ed10dd67b2ba104a4d0db34f9bd5ddf67d87a3c44687fcb3b096406cee",
+    "dispatch.py": "a7f38f479a2bf56f8218d909a7fe557591bac30192ea737c853b7d180f141ee6",
+    "api.py": "e3338b58650418ea8d9d793c4b58c072b0376edf9dc0106700fa6d42f6381743",
+    "dispatch_features.py": "095d24f2e146769dc77263a7dae189c9697f4525b981a80677849b1624bfad5e",
+    "dispatch_model.json": "13ba3cf3ea999b1963ec137595bb5f23c3b5cbe069b762a80f33bd711ac6db67",
+    "__init__.py": "b8d5002ebfaa6a9816c1ce529ba98dc285cc127d65d93ff1a8c1ca88a86aacd3",
+    "tuning.py": "4aeb008e125373232425114948cde951ca6659a4048bc3a35698c5268fcd108a"
+  },
+  "tensor_parallel_size": 2,
+  "evaluation": {
+    "questions": 1319,
+    "shots": 5,
+    "max_tokens": 1024,
+    "temperature": 0,
+    "seed": 42,
+    "max_concurrency": 16,
+    "request_timeout_seconds": 7200,
+    "use_chat_completions": true,
+    "enable_thinking": false,
+    "criteria": "Report absolute accuracy and paired uncertainty; candidate no more than 1 percentage point below matched reference"
+  }
+}

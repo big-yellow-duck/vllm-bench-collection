@@ -2,6 +2,12 @@
 
 Benchmarks for the same model under different serving configurations on AMD GPUs.
 
+The [latest gfx1201 collection](results/gfx1201/LATEST.md) covers the local
+Gemma, Qwen FP8/MXFP4, and Flash-Next QSA runs through 2026-11-16. Its
+[manifest](results/gfx1201/latest-manifest.json) records source checksums,
+timestamps, superseded runs, and excluded primer/failed/duplicate inputs.
+Run `python scripts/validate_latest_results.py` to validate the collection.
+
 ## Repository layout
 
 Results, plots, and comparisons are organized by hardware, then model, then serving configuration:
@@ -97,4 +103,12 @@ Workload definitions live in `benchmarks-configs/`:
 
 ## Archive policy
 
-If a newer run of the same config is produced, keep the most recent run as `agent-multiturn-benchmarks.json` and archive the previous run as `agent-multiturn-benchmarks.YYYYMMDD-HHMMSS.json`.
+For new submissions, publish only the latest successful measurement of each
+model, serving/implementation case, workload, and concurrency. Use the recorded
+benchmark end time rather than file modification time. Keep distinct kernel
+patches and workload definitions separate. Exclude primers, duplicate plotting
+inputs, incomplete requests, and superseded repetitions. Existing committed
+historical reports remain available separately; the latest manifest identifies
+the current collected results. Extracted single-concurrency reports preserve
+the original benchmark object and config, with source file checksums and indices
+in the manifest.

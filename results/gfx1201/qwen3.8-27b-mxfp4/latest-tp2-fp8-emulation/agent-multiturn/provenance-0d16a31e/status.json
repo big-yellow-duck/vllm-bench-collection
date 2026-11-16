@@ -1,0 +1,10 @@
+{
+  "case": "emulation",
+  "started": 1793487825.7312047,
+  "phase": "complete",
+  "updated": 1793488912.9116833,
+  "server_pid": 551751,
+  "completed_questions": 1300,
+  "total_questions": 1319,
+  "gsm8k_accuracy": 0.9620924943138741
+}

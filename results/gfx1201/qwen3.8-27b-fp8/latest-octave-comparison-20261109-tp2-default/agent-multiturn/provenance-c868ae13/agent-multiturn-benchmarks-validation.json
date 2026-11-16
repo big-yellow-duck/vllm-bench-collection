@@ -1,0 +1,46 @@
+[
+  {
+    "streams": 1,
+    "successful": 8,
+    "errors": 0,
+    "incomplete": 0,
+    "peak_concurrency": 1,
+    "mean_concurrency": 0.9999212761320966,
+    "aggregate_output_tps": 30.771426834695053,
+    "min_prompt_tokens": 2100,
+    "max_prompt_tokens": 20103
+  },
+  {
+    "streams": 2,
+    "successful": 16,
+    "errors": 0,
+    "incomplete": 0,
+    "peak_concurrency": 2,
+    "mean_concurrency": 1.9994652153940602,
+    "aggregate_output_tps": 54.52507446045933,
+    "min_prompt_tokens": 2100,
+    "max_prompt_tokens": 20117
+  },
+  {
+    "streams": 4,
+    "successful": 32,
+    "errors": 0,
+    "incomplete": 0,
+    "peak_concurrency": 4,
+    "mean_concurrency": 3.9992199340183303,
+    "aggregate_output_tps": 93.8209507805906,
+    "min_prompt_tokens": 2100,
+    "max_prompt_tokens": 20117
+  },
+  {
+    "streams": 8,
+    "successful": 64,
+    "errors": 0,
+    "incomplete": 0,
+    "peak_concurrency": 8,
+    "mean_concurrency": 7.997327233318608,
+    "aggregate_output_tps": 147.62637645471722,
+    "min_prompt_tokens": 2100,
+    "max_prompt_tokens": 20118
+  }
+]

@@ -1,0 +1,64 @@
+{
+  "metadata": {
+    "labels": {
+      "workload": "simple-agent-multiturn-prefix-cache"
+    }
+  },
+  "spec": {
+    "backend": {
+      "kind": "openai_http",
+      "target": "http://127.0.0.1:8063",
+      "request_format": "/v1/chat/completions",
+      "stream": true,
+      "model": "qsa-flash-next",
+      "extras": {
+        "temperature": 0
+      }
+    },
+    "profile": {
+      "kind": "concurrent",
+      "streams": [
+        2
+      ],
+      "rampup_duration": 0,
+      "warmup": {
+        "mode": "requests",
+        "value": 1
+      }
+    },
+    "constraints": [
+      {
+        "kind": "max_requests",
+        "count": [
+          16
+        ]
+      }
+    ],
+    "data": [
+      {
+        "kind": "synthetic_text",
+        "turns": 8,
+        "prompt_tokens": 2048,
+        "output_tokens": 512
+      }
+    ],
+    "seed": {
+      "kind": "static",
+      "value": 20260715
+    },
+    "outputs": [
+      {
+        "kind": "json",
+        "path": "/home/ellm/jeff/rocm_workspaces/10/gfx1201/reports/rdna4-octave-segmented-tuning-20261111/pooled-serving/baseline/streams-2/agent-multiturn-benchmarks.json"
+      }
+    ],
+    "metrics": {
+      "kind": "generative",
+      "sample_size": 0
+    },
+    "tokenizer": {
+      "kind": "huggingface_auto",
+      "model": "/home/ellm/jeff/rocm_workspaces/10/gfx1201/reports/rdna4-octave-qsa-serving-20261111/model"
+    }
+  }
+}

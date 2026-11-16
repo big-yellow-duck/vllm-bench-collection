@@ -1,0 +1,9 @@
+[
+  "/home/ellm/jeff/rocm_workspaces/10/gfx1201/vllm-bench-collection/.venv/bin/python",
+  "-m",
+  "guidellm",
+  "run",
+  "--config",
+  "/home/ellm/jeff/rocm_workspaces/10/gfx1201/reports/rdna4-octave-qsa-agent-bench-20261111/octave/agent-multiturn-benchmarks-workload.json",
+  "--disable-console-interactive"
+]

@@ -1,0 +1,9 @@
+[
+  "/home/ellm/jeff/rocm_workspaces/10/gfx1201/vllm-bench-collection/.venv/bin/python",
+  "-m",
+  "guidellm",
+  "run",
+  "--config",
+  "/home/ellm/jeff/rocm_workspaces/10/gfx1201/reports/rdna4-octave-segmented-tuning-20261111/stack6-short-serving/baseline/stress-8way-8k-workload.json",
+  "--disable-console-interactive"
+]
